@@ -1,158 +1,134 @@
-"use client";
-
-import { projects } from "@/lib/portfolio-data";
-import { motion } from "motion/react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { ExternalLink, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { projects, smallProjects } from "@/lib/portfolio-data";
+
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description:
+    "Booking platforms, online stores and business tools designed and built by Theophilus Mercifield.",
+  alternates: { canonical: "/portfolio" },
+};
 
 export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="py-20 bg-gray-50 border-b border-gray-100">
+      <section className="py-16 lg:py-20 bg-gray-50 border-b border-gray-100">
         <div className="container mx-auto max-w-7xl px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl"
-          >
-            <h1
-              className="text-4xl lg:text-6xl font-bold tracking-tight mb-6"
-              style={{ color: "#0B0F14" }}
-            >
-              Previous Work
-            </h1>
-            <p
-              className="text-lg lg:text-xl leading-relaxed"
-              style={{ color: "#5F6B7A" }}
-            >
-              Take a look at some of the solutions I've designed and built. Each
-              project represents a unique challenge solved with clean code and
-              thoughtful design.
-            </p>
-          </motion.div>
+          <h1 className="text-4xl lg:text-6xl font-bold tracking-tight mb-6 text-[#0B0F14]">
+            Selected work
+          </h1>
+          <p className="max-w-2xl text-lg lg:text-xl leading-relaxed text-[#5F6B7A]">
+            Systems that take bookings, orders and payments, and the tools the
+            teams behind them use every day.
+          </p>
         </div>
       </section>
 
-      {/* Projects List */}
-      <section className="py-24 lg:py-32">
-        <div className="container mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="space-y-32">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.8 }}
-                className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center ${
-                  index % 2 !== 0 ? "lg:flex-row-reverse" : ""
+      <section className="py-16 lg:py-24">
+        <div className="container mx-auto max-w-7xl px-6 lg:px-8 space-y-20 lg:space-y-28">
+          {projects.map((project, index) => (
+            <article
+              key={project.slug}
+              className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
+            >
+              <Link
+                href={`/portfolio/${project.slug}`}
+                tabIndex={-1}
+                aria-hidden="true"
+                className={`relative block aspect-[16/10] overflow-hidden rounded-2xl border border-gray-200 shadow-lg ${
+                  index % 2 ? "lg:order-last" : ""
                 }`}
               >
-                {/* Image Container */}
-                <div
-                  className={`relative aspect-[16/10] overflow-hidden rounded-2xl shadow-xl border border-gray-100 ${
-                    index % 2 !== 0 ? "lg:order-last" : ""
-                  }`}
-                >
-                  <Image
-                    src={project.imgSrc}
-                    alt={project.name}
-                    fill
-                    className="object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </div>
-
-                {/* Content Container */}
-                <div className="space-y-8">
-                  <div className="space-y-4">
-                    <h2
-                      className="text-3xl lg:text-4xl font-bold tracking-tight"
-                      style={{ color: "#0B0F14" }}
-                    >
-                      {project.name}
-                    </h2>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 py-1 bg-gray-100 text-[#084168] text-xs font-semibold rounded-full uppercase tracking-wider"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-6">
-                    <div>
-                      <h3
-                        className="text-sm font-bold uppercase tracking-widest mb-2"
-                        style={{ color: "#084168" }}
-                      >
-                        The Problem
-                      </h3>
-                      <p
-                        className="text-lg leading-relaxed"
-                        style={{ color: "#5F6B7A" }}
-                      >
-                        {project.problem}
-                      </p>
-                    </div>
-
-                    <div>
-                      <h3
-                        className="text-sm font-bold uppercase tracking-widest mb-2"
-                        style={{ color: "#084168" }}
-                      >
-                        The Solution
-                      </h3>
-                      <p
-                        className="text-lg leading-relaxed"
-                        style={{ color: "#5F6B7A" }}
-                      >
-                        {project.solution}
-                      </p>
-                    </div>
-                  </div>
-
+                <Image
+                  src={project.imgSrc}
+                  alt=""
+                  fill
+                  priority={index === 0}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </Link>
+              <div>
+                <p className="text-sm text-[#5F6B7A]">{project.client}</p>
+                <h2 className="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-[#0B0F14]">
+                  {project.name}
+                </h2>
+                <p className="mt-4 text-lg leading-relaxed text-[#5F6B7A]">
+                  {project.description}
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-medium text-[#084168]">
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="inline-flex items-center gap-2 py-2 hover:underline"
+                  >
+                    Read about {project.name}
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
                   {project.link && (
-                    <Link
+                    <a
                       href={project.link}
-                      target="_blank"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-medium shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
-                      style={{ backgroundColor: "#084168" }}
+                      className="inline-flex items-center gap-2 py-2 hover:underline"
                     >
-                      View Live Project
-                      <ExternalLink className="w-4 h-4" />
-                    </Link>
+                      Visit the site
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    </a>
                   )}
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gray-50">
+      <section className="pb-16 lg:pb-24">
+        <div className="container mx-auto max-w-7xl px-6 lg:px-8">
+          <h2 className="text-2xl lg:text-3xl font-bold tracking-tight text-[#0B0F14]">
+            More projects
+          </h2>
+          <ul className="mt-8 border-t border-gray-200">
+            {smallProjects.map((project) => (
+              <li
+                key={project.name}
+                className="grid md:grid-cols-3 gap-2 md:gap-8 py-6 border-b border-gray-200"
+              >
+                <h3 className="text-lg font-semibold text-[#0B0F14]">
+                  {project.link ? (
+                    <a
+                      href={project.link}
+                      className="inline-flex items-center gap-2 hover:underline"
+                    >
+                      {project.name}
+                      <ExternalLink
+                        className="w-4 h-4 text-[#084168]"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : (
+                    project.name
+                  )}
+                </h3>
+                <p className="md:col-span-2 leading-relaxed text-[#5F6B7A]">
+                  {project.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-20 bg-gray-50">
         <div className="container mx-auto max-w-7xl px-6 lg:px-8 text-center">
-          <h2
-            className="text-3xl lg:text-5xl font-bold tracking-tight mb-8"
-            style={{ color: "#0B0F14" }}
-          >
-            Ready to build your solution?
+          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight mb-8 text-[#0B0F14]">
+            Have something like this in mind?
           </h2>
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 px-10 py-5 rounded-2xl text-white text-lg font-bold shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
-            style={{ backgroundColor: "#084168" }}
+            className="inline-flex px-8 py-4 rounded-xl text-white font-medium bg-[#084168] hover:bg-[#06324f] transition-colors"
           >
-            Start Your Project
-            <ArrowRight className="w-6 h-6" />
+            Tell me about it
           </Link>
         </div>
       </section>

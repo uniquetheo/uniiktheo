@@ -1,7 +1,7 @@
 import { paystack } from "@/lib/paystack";
 
 export const metadata = {
-  title: "Pay an invoice | UniikTheo",
+  title: "Pay an invoice",
   robots: { index: false },
 };
 

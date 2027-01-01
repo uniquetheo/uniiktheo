@@ -17,7 +17,7 @@ export function Header() {
     if (window.location.pathname === "/") {
       e.preventDefault();
       setIsOpen(false);
-      const contactSection = document.getElementById("cta-section");
+      const contactSection = document.getElementById("contact");
       if (contactSection) {
         contactSection.scrollIntoView({ behavior: "smooth" });
       }
