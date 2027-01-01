@@ -30,9 +30,8 @@ export function Credibility() {
               className="text-lg lg:text-xl leading-relaxed"
               style={{ color: "#5F6B7A" }}
             >
-              I've worked on products across travel, NGOs, creative businesses,
-              and digital platforms — always with a focus on usability, clarity,
-              and long-term value.
+              I've built for care services, retail, events, non-profits and music,
+              for clients in Ghana and the United States.
             </p>
 
             <p
@@ -41,16 +40,6 @@ export function Credibility() {
             >
               I care about building things people actually use, not things that
               just look good in screenshots.
-            </p>
-          </div>
-
-          {/* Placeholder for future testimonials */}
-          <div
-            className="mt-12 pt-12 border-t"
-            style={{ borderColor: "#E5E7EB" }}
-          >
-            <p className="text-center text-sm" style={{ color: "#5F6B7A" }}>
-              Client testimonials coming soon
             </p>
           </div>
         </motion.div>

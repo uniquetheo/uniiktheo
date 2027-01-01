@@ -16,8 +16,8 @@ export function CTASection({ onRequestSolution }: CTASectionProps) {
   return (
     <section
       ref={ref}
-      id="cta-section"
-      className="py-20 lg:py-32"
+      id="contact"
+      className="scroll-mt-16 md:scroll-mt-20 py-20 lg:py-32"
       style={{ backgroundColor: "#F7F8FA" }}
     >
       <div className="container mx-auto max-w-4xl px-6 lg:px-8">
