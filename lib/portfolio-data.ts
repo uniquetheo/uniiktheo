@@ -41,9 +41,9 @@ export const projects: Project[] = [
       "Office dashboard for leads, clients, billing and reports",
     ],
     technologies: ["Next.js", "TypeScript", "Supabase", "Stripe", "Docker"],
-    imgSrc: "/images/work-kiddie-kasa.webp",
+    imgSrc: "/images/work-kiddie-kasa-home.webp",
     imgAlt:
-      "Kiddie Kasa Care request form asking which services a family is looking for",
+      "Kiddie Kasa Care home page with the headline Premium Care For Your Peace Of Mind",
     link: "https://kiddiekasacare.com",
   },
   {
